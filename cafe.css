@@ -1,0 +1,247 @@
+/* Estilos existentes (no los toqué) */
+.top-header {
+  position: fixed;
+  background-color: #35261f;
+  width: 100%;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* <--- CENTRA el menú + logo */
+  padding: 0 40px;
+  z-index: 999;
+}
+
+/* Logo */
+.logo img {
+  margin-right: 40px;
+}
+
+/* Menú */
+.Menu-Horizontal {
+  list-style: none;
+  display: flex;
+  gap: 35px; /* <--- espaciado parejo */
+  margin: 0;
+  padding: 0;
+}
+
+.Menu-Horizontal > li {
+  position: relative;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+.Menu-Horizontal > li a {
+  color: white;
+  text-decoration: none;
+}
+
+.Menu-Horizontal > li:hover,
+.Menu-Horizontal > li a:hover {
+  color: #d4b274; /* doradito suave */
+}
+
+/* Submenú */
+.Menu-Vertical {
+  position: absolute;
+  top: 100%; /* Se pega justo debajo del texto */
+  left: 0;
+  background-color: #ba9c5f;
+  list-style: none;
+  padding: 10px 0;
+  border-radius: 4px;
+  display: none;
+  min-width: 180px;
+  z-index: 1000; /* <-- Importante para que no quede debajo de otros elementos */
+}
+
+.Menu-Vertical li {
+  padding: 10px 15px;
+  transition: 0.3s;
+}
+
+.Menu-Vertical li:hover {
+  background-color: #a48341;
+}
+
+.Menu-Horizontal li:hover .Menu-Vertical {
+  display: block;
+}
+
+.Seccion-texto {
+  padding-top: 86px; /* crea la separación exacta */
+}
+
+/* Nuevos estilos para la sección de video y texto */
+.video-section {
+  display: flex;
+  align-items: center; /* Alinea verticalmente al centro */
+  gap: 20px; /* Espacio entre texto y video */
+  padding: 20px; /* Espacio interno */
+  max-width: 1200px; /* Limita el ancho para mejor apariencia */
+  margin: 0 auto; /* Centra horizontalmente */
+}
+
+.texto-lado {
+  flex: 1; /* Ocupa la mitad del espacio disponible */
+  padding-right: 20px; /* Espacio adicional si es necesario */
+}
+
+.texto-lado h2 {
+  font-size: 24px; /* Tamaño del título */
+  color: #35261f; /* Color que combine con tu tema */
+  margin-bottom: 10px;
+}
+
+.texto-lado p {
+  font-size: 16px; /* Tamaño del párrafo */
+  line-height: 1.5; /* Mejor legibilidad */
+  color: #555; /* Color neutro */
+}
+
+.video-lado {
+  flex: 1; /* Ocupa la otra mitad */
+}
+
+.video-lado iframe {
+  width: 100%; /* Hace que el video sea responsivo */
+  height: 315px; /* Mantiene la proporción */
+}
+
+/* Nuevo estilo para la imagen centrada debajo del video */
+.imagen-centrada {
+  text-align: center; /* Centra la imagen horizontalmente */
+  padding: 20px 0; /* Espacio vertical arriba y abajo */
+  margin: 0 auto; /* Asegura centrado adicional si es necesario */
+}
+
+.imagen-centrada img {
+  max-width: 100%; /* Hace la imagen responsiva (se adapta al ancho de la pantalla) */
+  height: auto; /* Mantiene la proporción de aspecto */
+  display: block; /* Evita espacios extra debajo de la imagen */
+  margin: 0 auto; /* Centra la imagen si no está en un contenedor centrado */
+}
+
+/* Estilos para el formulario */
+.sec-formulario {
+  padding: 40px 20px; /* Espacio interno */
+  background-color: #f9f9f9; /* Fondo claro para contraste */
+  text-align: center; /* Centra el contenido */
+}
+
+.div-cont-formulario {
+  max-width: 600px; /* Limita el ancho del formulario */
+  margin: 0 auto; /* Centra el contenedor */
+  background-color: white; /* Fondo blanco para el formulario */
+  padding: 30px; /* Espacio interno */
+  border-radius: 8px; /* Bordes redondeados */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+}
+
+.div-cont-formulario h2 {
+  font-size: 28px; /* Tamaño del título */
+  color: #35261f; /* Color que combina con el tema */
+  margin-bottom: 10px;
+}
+
+.div-cont-formulario p {
+  font-size: 16px; /* Tamaño del párrafo */
+  color: #555; /* Color neutro */
+  margin-bottom: 20px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column; /* Apila los campos verticalmente */
+  gap: 20px; /* Espacio entre campos */
+}
+
+.campo {
+  text-align: left; /* Alinea etiquetas a la izquierda */
+}
+
+.campo label {
+  display: block; /* Hace que la etiqueta ocupe toda la línea */
+  font-weight: bold; /* Negrita para las etiquetas */
+  color: #35261f; /* Color que combina con el tema */
+  margin-bottom: 5px;
+}
+
+.campo input[type="text"],
+.campo select {
+  width: 100%; /* Ocupa todo el ancho disponible */
+  padding: 10px; /* Espacio interno */
+  border: 1px solid #ccc; /* Borde gris */
+  border-radius: 4px; /* Bordes redondeados */
+  font-size: 16px; /* Tamaño de fuente */
+  box-sizing: border-box; /* Incluye padding en el ancho */
+}
+
+.campo input[type="text"]:focus,
+.campo select:focus {
+  border-color: #d4b274; /* Color dorado al enfocar */
+  outline: none; /* Quita el outline predeterminado */
+}
+
+.lst-checkbox,
+.lst-radio {
+  list-style: none; /* Quita los puntos de la lista */
+  padding: 0;
+  margin: 0;
+  display: flex; /* Alinea horizontalmente en pantallas grandes */
+  flex-wrap: wrap; /* Permite que se envuelvan en líneas */
+  gap: 15px; /* Espacio entre elementos */
+}
+
+.lst-checkbox li,
+.lst-radio li {
+  flex: 1 1 auto; /* Distribuye el espacio equitativamente */
+  min-width: 120px; /* Ancho mínimo para evitar que se compriman demasiado */
+}
+
+.lst-checkbox label,
+.lst-radio label {
+  display: flex; /* Alinea checkbox/radio con texto */
+  align-items: center; /* Centra verticalmente */
+  gap: 8px; /* Espacio entre checkbox y texto */
+  font-weight: normal; /* Fuente normal para opciones */
+  color: #555; /* Color neutro */
+  cursor: pointer; /* Cursor de puntero */
+}
+
+button[type="submit"] {
+  background-color: #35261f; /* Color de fondo que combina con el tema */
+  color: white; /* Texto blanco */
+  border: none; /* Sin borde */
+  padding: 12px 20px; /* Espacio interno */
+  font-size: 16px; /* Tamaño de fuente */
+  border-radius: 4px; /* Bordes redondeados */
+  cursor: pointer; /* Cursor de puntero */
+  transition: background-color 0.3s ease; /* Transición suave */
+  align-self: center; /* Centra el botón */
+  width: 100%; /* Ocupa todo el ancho en móviles */
+  max-width: 200px; /* Ancho máximo en pantallas grandes */
+}
+
+button[type="submit"]:hover {
+  background-color: #d4b274; /* Color dorado al pasar el mouse */
+}
+
+/* Responsividad para móviles */
+@media (max-width: 768px) {
+  .lst-checkbox,
+  .lst-radio {
+    flex-direction: column; /* Apila verticalmente en móviles */
+    align-items: flex-start; /* Alinea a la izquierda */
+  }
+
+  .div-cont-formulario {
+    padding: 20px; /* Reduce padding en móviles */
+  }
+
+  .div-cont-formulario h2 {
+    font-size: 24px; /* Reduce tamaño del título */
+  }
+}
